@@ -1,10 +1,10 @@
 [project]
 name = "apiverve-hashgenerator"
-version = "1.2.7"
+version = "1.2.8"
 authors = [
   { name="APIVerve", email="hello@apiverve.com" },
 ]
-description = "Hash Generator computes cryptographic hashes for any text string across algorithms such as MD5, SHA-256, SHA-512, and BLAKE2. It outputs digests for single or multiple algorithms in one request."
+description = "Hash Generator computes cryptographic hashes for any text string across algorithms such as MD5, SHA-256, SHA-512, SHA3 and BLAKE2. It outputs digests for single or multiple algorithms in one request, by GET or, for long text, as a POST JSON body."
 keywords = ["hash generator api", "hash api", "md5 hash api", "md5 hash generator api", "sha256 hash api"]
 readme = "README.md"
 requires-python = ">=3.9"
