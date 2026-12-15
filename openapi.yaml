@@ -3,8 +3,9 @@ info:
   title: Hash Generator
   description: >-
     Hash Generator computes cryptographic hashes for any text string across
-    algorithms such as MD5, SHA-256, SHA-512, and BLAKE2. It outputs digests for
-    single or multiple algorithms in one request.
+    algorithms such as MD5, SHA-256, SHA-512, SHA3 and BLAKE2. It outputs
+    digests for single or multiple algorithms in one request, by GET or, for
+    long text, as a POST JSON body.
   termsOfService: https://apiverve.com/terms/
   contact:
     name: APIVerve Support
@@ -35,7 +36,12 @@ paths:
           schema:
             type: string
           required: false
-          description: Comma-separated list of algorithms or 'all'
+          description: >-
+            Comma-separated list of algorithms, or 'all' for md5, sha1, sha256,
+            sha384, sha512, blake2b512 and blake2s256. sha224, sha3-256,
+            sha3-512, ripemd160 and crc32 (a checksum, not a cryptographic hash)
+            are returned only when named. Hyphenated spellings such as SHA-256
+            and RIPEMD-160 are accepted
           example: sha256,md5
       responses:
         '200':
@@ -54,7 +60,7 @@ paths:
                   data:
                     type: object
                     description: data
-              example:
+              example: &ref_0
                 status: ok
                 error: null
                 data:
@@ -81,6 +87,57 @@ paths:
           description: Requested resource was not found
         '500':
           description: A server error has occurred, try again later
+    post:
+      summary: Hash Generator
+      description: >-
+        Generate cryptographic hashes from a JSON body, for text too long for a
+        query string
+      operationId: hashgenerator
+      parameters: []
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    description: status
+                  error:
+                    type: string
+                    description: error
+                  data:
+                    type: object
+                    description: data
+              example: *ref_0
+        '401':
+          description: Your request was not authorized, or your API Key was invalid
+        '404':
+          description: Requested resource was not found
+        '500':
+          description: A server error has occurred, try again later
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                text:
+                  type: string
+                  description: Text to hash
+                algorithms:
+                  type: string
+                  description: >-
+                    Comma-separated list of algorithms, or 'all' for md5, sha1,
+                    sha256, sha384, sha512, blake2b512 and blake2s256. sha224,
+                    sha3-256, sha3-512, ripemd160 and crc32 (a checksum, not a
+                    cryptographic hash) are returned only when named. Hyphenated
+                    spellings such as SHA-256 and RIPEMD-160 are accepted
+              required:
+                - text
 components:
   securitySchemes:
     api_key:
@@ -89,3 +146,6 @@ components:
       in: header
 security:
   - api_key: []
+sampleRequest:
+  text: Hello World
+  algorithms: sha256,md5

@@ -1,6 +1,6 @@
 # [Hash Generator API](https://apiverve.com/marketplace/hashgenerator?utm_source&#x3D;github&amp;utm_medium&#x3D;referral&amp;utm_content&#x3D;readme)
 
-Hash Generator computes cryptographic hashes for any text string across algorithms such as MD5, SHA-256, SHA-512, and BLAKE2. It outputs digests for single or multiple algorithms in one request.
+Hash Generator computes cryptographic hashes for any text string across algorithms such as MD5, SHA-256, SHA-512, SHA3 and BLAKE2. It outputs digests for single or multiple algorithms in one request, by GET or, for long text, as a POST JSON body.
 
 The Hash Generator API provides a simple, reliable way to integrate hash generator functionality into your applications. Built for developers who need production-ready hash generator capabilities without the complexity of building from scratch.
 
