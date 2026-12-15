@@ -1,7 +1,7 @@
 Hash Generator API
 ============
 
-Hash Generator computes cryptographic hashes for any text string across algorithms such as MD5, SHA-256, SHA-512, and BLAKE2. It outputs digests for single or multiple algorithms in one request.
+Hash Generator computes cryptographic hashes for any text string across algorithms such as MD5, SHA-256, SHA-512, SHA3 and BLAKE2. It outputs digests for single or multiple algorithms in one request, by GET or, for long text, as a POST JSON body.
 
 
 [![NuGet version](https://img.shields.io/nuget/v/APIVerve.API.HashGenerator.svg)](https://www.nuget.org/packages/APIVerve.API.HashGenerator)
