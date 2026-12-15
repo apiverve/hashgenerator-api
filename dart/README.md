@@ -1,6 +1,6 @@
 # Hash Generator API - Dart/Flutter Client
 
-Hash Generator computes cryptographic hashes for any text string across algorithms such as MD5, SHA-256, SHA-512, and BLAKE2. It outputs digests for single or multiple algorithms in one request.
+Hash Generator computes cryptographic hashes for any text string across algorithms such as MD5, SHA-256, SHA-512, SHA3 and BLAKE2. It outputs digests for single or multiple algorithms in one request, by GET or, for long text, as a POST JSON body.
 
 [![pub package](https://img.shields.io/pub/v/apiverve_hashgenerator.svg)](https://pub.dev/packages/apiverve_hashgenerator)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -13,7 +13,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  apiverve_hashgenerator: ^1.2.7
+  apiverve_hashgenerator: ^1.2.8
 ```
 
 Then run:

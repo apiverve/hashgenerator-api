@@ -50,7 +50,7 @@ final _formatPatterns = {
 ///
 /// Parameters:
 /// * [text] (required) - Text to hash
-/// * [algorithms] - Comma-separated list of algorithms or 'all'
+/// * [algorithms] - Comma-separated list of algorithms, or 'all' for md5, sha1, sha256, sha384, sha512, blake2b512 and blake2s256. sha224, sha3-256, sha3-512, ripemd160 and crc32 (a checksum, not a cryptographic hash) are returned only when named. Hyphenated spellings such as SHA-256 and RIPEMD-160 are accepted
 class HashgeneratorClient {
   final String apiKey;
   final String baseUrl;
